@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Apology Surprise</title>
+    <style>
+        body {
+            background-color: #8B0000; /* Blood red background */
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden; /* Prevent scroll for animations */
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+        button {
+            background-color: #FF0000; /* Bright red for buttons */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #DC143C; /* Darker red on hover */
+            transform: scale(1.1);
+        }
+        #message {
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+        #hearts {
+            font-size: 2em;
+            margin-top: 20px;
+            color: #FF69B4; /* Pink hearts */
+        }
+        .falling-heart {
+            position: absolute;
+            font-size: 2em;
+            color: #FF1493; /* Deep pink */
+            animation: fall 3s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { top: -50px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        #sureBtn {
+            position: relative;
+        }
+        #surpriseMessage {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #FFD700; /* Gold for surprise */
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be My Valentine?</h1>
+    <p>I'm so sorry for whatever I did wrong. Please forgive me and let's make this Valentine's Day special! 💖</p>
+    <button id="yesBtn">YES</button>
+    <button id="sureBtn">ARE YOU SURE?</button>
+    <div id="message">Click YES to fill my heart with love! ❤️</div>
+    <div id="hearts"></div>
+    <div id="surpriseMessage">Surprise! Step out of the house for a moment – I have something special waiting! Come back and click YES again! 😘</div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const sureBtn = document.getElementById('sureBtn');
+        const message = document.getElementById('message');
+        const hearts = document.getElementById('hearts');
+        const surpriseMessage = document.getElementById('surpriseMessage');
+        let yesCount = 0;
+
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            yesCount++;
+            hearts.innerHTML += '❤️'; // Add a heart each time YES is clicked
+            createFallingHeart(); // Trigger falling heart animation
+            message.innerHTML = `Yes! (${yesCount} times) You're filling my heart! Keep going! 💕`;
+            if (yesCount === 5) {
+                surpriseMessage.style.display = 'block'; // Show surprise message after 5 YES
+                message.innerHTML = 'Wait! A surprise is coming...';
+                setTimeout(() => {
+                    message.innerHTML = `Yes! (${yesCount} times) Now that you're back, let's keep filling the hearts! 💕`;
+                }, 3000); // Simulate "coming back"
+            } else if (yesCount > 10) {
+                message.innerHTML = `Wow! ${yesCount} YESes! You're the best! Let's celebrate! 🎉🍫`;
+            }
+        });
+
+        sureBtn.addEventListener('click', () => {
+            message.innerHTML = 'Are you really sure? Think again... maybe a heart-raining apology will change your mind? 😢';
+            hearts.innerHTML = ''; // Reset hearts if unsure
+            surpriseMessage.style.display = 'none'; // Hide surprise
+            yesCount = 0;
+            // Make the button move playfully and change size
+            sureBtn.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) scale(${0.8 + Math.random() * 0.4})`;
+            setTimeout(() => {
+                sureBtn.style.transform = 'translate(0, 0) scale(1)';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
